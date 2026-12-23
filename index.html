@@ -24,12 +24,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
-  <link rel="stylesheet" href="assets/css/site.css?v=41637e6b">
+  <link rel="stylesheet" href="assets/css/site.css?v=a5006d24">
 </head>
 <body>
   <main class="page">
     <header class="page__hero">
-      <h1 class="hero__name">Yuan He<img class="hero__seal" src="assets/images/seal.png" alt="何源 — personal seal"></h1>
+      <h1 class="hero__name">Yuan He<a class="hero__seal-link" href="#blog" data-activate-tab="tab-lit" title="文学 · Chinese literature" aria-label="Chinese literature"><img class="hero__seal" src="assets/images/seal.png" alt="何源 — personal seal"></a></h1>
       <p class="hero__sub">Senior Research Scientist &middot; NVIDIA Nemotron</p>
     </header>
 
@@ -93,6 +93,7 @@
               <button class="section__tab is-active" id="tab-tech" role="tab" aria-selected="true" aria-controls="panel-tech">Technical</button>
               <span class="section__tab-sep" aria-hidden="true">/</span>
               <button class="section__tab" id="tab-lit" role="tab" aria-selected="false" aria-controls="panel-lit">文学</button>
+              <span class="section__tab-indicator" aria-hidden="true"></span>
             </span>
           </h2>
 
@@ -312,7 +313,7 @@
             </div>
             <div class="oss-item">
               <dt>Sports</dt>
-              <dd>Member of Oxford University Badminton Club (OuBaC) <a class="tag-link" href="assets/images/oubac.png" title="Group photo">[photo]</a></dd>
+              <dd>Member of Oxford University Badminton Club (OuBaC) <a class="tag-link" href="assets/images/oubac.png" title="Group photo" data-lightbox data-lightbox-caption="Oxford University Badminton Club (OuBaC)">[photo]</a></dd>
             </div>
           </dl>
         </section>
@@ -326,7 +327,8 @@
   </main>
 
   <script src="assets/js/scrollspy.js" defer></script>
-  <script src="assets/js/tabs.js" defer></script>
+  <script src="assets/js/tabs.js?v=043c9d01" defer></script>
+  <script src="assets/js/reading.js?v=81e492ac" defer></script>
   <script data-goatcounter="https://yuanhe.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="assets/js/goatcounter.js?v=9ab916d2" defer></script>
 </body>

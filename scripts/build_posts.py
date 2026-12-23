@@ -38,6 +38,8 @@ SITE_CSS = ROOT / "assets" / "css" / "site.css"
 SYNTAX_CSS = ROOT / "assets" / "css" / "syntax.css"
 GOATCOUNTER_JS = ROOT / "assets" / "js" / "goatcounter.js"
 ALGORITHM_STEPPER_JS = ROOT / "assets" / "js" / "algorithm-stepper.js"
+TABS_JS = ROOT / "assets" / "js" / "tabs.js"
+READING_JS = ROOT / "assets" / "js" / "reading.js"
 
 SITE_URL = "https://yuanhe.wiki"
 DEFAULT_OG_IMAGE = "/assets/images/og-default.png"
@@ -253,6 +255,12 @@ def render_post(md_path: Path, template: str, css_versions: dict, js_versions: d
             f'<figure class="post-cover"><img src="{escape(cover)}" alt=""{style_attr}></figure>\n'
             + html_body
         )
+    if category == "literature":
+        html_body += (
+            '\n<div class="post-colophon" aria-hidden="true">'
+            '<img src="../../../assets/images/seal.png" alt="">'
+            '</div>'
+        )
     toc_html = render_toc(toc_tokens)
     authors = fm.get("authors", "")
     authors_html = (
@@ -362,7 +370,7 @@ CSS_LINK_RE = re.compile(
     r'(href="(?:[^"]*?/)?assets/css/(site|syntax)\.css)(?:\?v=[^"]*)?"'
 )
 JS_LINK_RE = re.compile(
-    r'(src="(?:[^"]*?/)?assets/js/(goatcounter|algorithm-stepper)\.js)(?:\?v=[^"]*)?"'
+    r'(src="(?:[^"]*?/)?assets/js/(goatcounter|algorithm-stepper|tabs|reading)\.js)(?:\?v=[^"]*)?"'
 )
 
 
@@ -469,6 +477,8 @@ def main():
     js_versions = {
         "goatcounter": asset_version(GOATCOUNTER_JS),
         "algorithm-stepper": asset_version(ALGORITHM_STEPPER_JS),
+        "tabs": asset_version(TABS_JS),
+        "reading": asset_version(READING_JS),
     }
 
     posts_by_cat = {c: [] for c in CATEGORIES}

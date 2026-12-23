@@ -65,6 +65,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+::selection {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--ink);
+}
+
 .page {
   width: 100%;
   padding-bottom: 6rem;
@@ -77,7 +82,7 @@ body {
 .page__hero {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 5.5rem 1.6rem 3rem;
+  padding: 5.25rem 1.6rem 2.75rem;
 }
 
 .hero__name {
@@ -93,12 +98,33 @@ body {
   gap: 0.55em;
 }
 
+.hero__seal-link {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+  text-decoration: none;
+  border-radius: 2px;
+}
+
 .hero__seal {
   height: 1.3em;
   width: auto;
   display: inline-block;
   mix-blend-mode: multiply;
+  opacity: 0.92;
   transform: translateY(-0.02em);
+  transition:
+    transform 0.22s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.22s ease;
+}
+
+.hero__seal-link:hover .hero__seal {
+  opacity: 1;
+  transform: translateY(0.03em) scale(0.97);
+}
+
+.hero__seal-link:active .hero__seal {
+  transform: translateY(0.06em) scale(0.94);
 }
 
 .hero__sub {
@@ -371,9 +397,11 @@ body {
 }
 
 .section__tabs {
+  position: relative;
   display: inline-flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.55rem;
+  padding-bottom: 4px;
 }
 
 .section__tab {
@@ -396,6 +424,26 @@ body {
 
 .section__tab.is-active {
   color: var(--accent);
+}
+
+.section__tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1.5px;
+  width: 0;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0);
+  transition:
+    transform 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    width 0.3s cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 0.2s ease;
+}
+
+.section__tab-indicator.is-ready {
+  opacity: 0.85;
 }
 
 .section__tab-sep {
@@ -436,8 +484,8 @@ body {
   background: var(--muted-2);
 }
 
-/* Fade hint at the bottom suggesting more content */
-.post-list-scroll {
+/* Fade hint only when more items sit below the fold */
+.post-list-scroll.has-fade {
   mask-image: linear-gradient(
     to bottom,
     black 0,
@@ -462,8 +510,23 @@ body {
   margin: 0;
 }
 
+.post-list.is-entering {
+  animation: panel-enter 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .post-list li {
-  margin: 0 0 1.75rem;
+  margin: 0 0 1.65rem;
   padding: 0;
 }
 
@@ -2001,4 +2064,174 @@ body {
 @media (max-width: 800px) {
   .post-body > .post-deck,
   .post-body > .post-deck__bar { margin-left: 0; margin-right: 0; }
+}
+
+/* ===================================================================
+   QUIET EDITORIAL INTERACTIONS
+   Reading progress hairline · Reference hover popover · Lightbox · Seal colophon
+   =================================================================== */
+
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  z-index: 60;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+
+.reading-progress.is-active {
+  opacity: 0.85;
+}
+
+/* Reference hover popover (Gwern-style citation card) */
+.ref-popover {
+  position: fixed;
+  z-index: 70;
+  max-width: min(440px, calc(100vw - 24px));
+  padding: 0.8rem 1rem;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-left: 2px solid var(--accent);
+  border-radius: 6px;
+  box-shadow:
+    0 12px 32px rgba(23, 22, 20, 0.08),
+    0 2px 6px rgba(23, 22, 20, 0.04);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.55;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    visibility 0.16s ease;
+}
+
+.ref-popover.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.ref-popover a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  text-underline-offset: 2px;
+}
+
+.ref-popover a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+/* Minimalist image lightbox */
+.is-zoomable {
+  cursor: zoom-in;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.is-zoomable:hover {
+  border-color: color-mix(in srgb, var(--ink) 22%, transparent);
+  box-shadow: 0 4px 16px rgba(23, 22, 20, 0.06);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  cursor: zoom-out;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: min(92vw, 1120px);
+  max-height: 90vh;
+  transform: scale(0.985);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightbox.is-open .lightbox__stage {
+  transform: scale(1);
+}
+
+.lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: 82vh;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  box-shadow: 0 18px 50px rgba(23, 22, 20, 0.12);
+}
+
+.lightbox__caption {
+  margin: 0.85rem 0 0;
+  max-width: 60ch;
+  text-align: center;
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Literature colophon: quiet seal stamp at the end of Chinese literary pieces */
+.post-colophon {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2.75rem;
+}
+
+.post-colophon img {
+  height: 2.5rem;
+  width: auto;
+  opacity: 0.78;
+  mix-blend-mode: multiply;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-list.is-entering {
+    animation: none;
+  }
+  .section__tab-indicator,
+  .hero__seal,
+  .ref-popover,
+  .lightbox,
+  .lightbox__stage {
+    transition: none;
+  }
 }
