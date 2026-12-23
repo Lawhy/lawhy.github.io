@@ -47,7 +47,7 @@
       <link>https://yuanhe.wiki/posts/technical/approx-softmax/</link>
       <guid>https://yuanhe.wiki/posts/technical/approx-softmax/</guid>
       <pubDate>Sun, 17 Jan 2021 00:00:00 GMT</pubDate>
-      <description><![CDATA[A math-oriented walkthrough of softmax approximations for large vocabularies—hierarchical and differentiated softmax, self-normalized importance sampling, an asymptotic gradient proof of NCE, negative sampling, and self-normalization.]]></description>
+      <description><![CDATA[A math-oriented walkthrough of softmax approximations for large vocabularies: hierarchical and differentiated softmax, self-normalized importance sampling, an asymptotic gradient proof of NCE, negative sampling, and self-normalization.]]></description>
     </item>
     <item>
       <title>登爱城山座</title>

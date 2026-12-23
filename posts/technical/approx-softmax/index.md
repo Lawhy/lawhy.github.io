@@ -2,7 +2,7 @@
 title: Approximating the Softmax Function
 date: 2021-01-17
 slug: approx-softmax
-summary: "A math-oriented walkthrough of softmax approximations for large vocabularies—hierarchical and differentiated softmax, self-normalized importance sampling, an asymptotic gradient proof of NCE, negative sampling, and self-normalization."
+summary: "A math-oriented walkthrough of softmax approximations for large vocabularies: hierarchical and differentiated softmax, self-normalized importance sampling, an asymptotic gradient proof of NCE, negative sampling, and self-normalization."
 authors: '<a href="https://www.yuanhe.wiki/">Yuan He</a>'
 ---
 
