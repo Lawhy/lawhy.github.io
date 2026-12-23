@@ -6,20 +6,13 @@
     <description>Personal site of Yuan He.</description>
     <language>en</language>
     <atom:link href="https://yuanhe.wiki/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 23 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>tokin: Make Any Agent Harness Token‑Native</title>
       <link>https://yuanhe.wiki/posts/technical/tokin/</link>
       <guid>https://yuanhe.wiki/posts/technical/tokin/</guid>
       <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
       <description><![CDATA[Harnesses speak text. RL trains on sampled tokens. tokin is a gateway that makes any agent harness token-native: sitting between the harness and the inference engine, it ensures the model trains on exactly the tokens it sampled.]]></description>
-    </item>
-    <item>
-      <title>Open Source for LLM Post-Training: What Can We Build?</title>
-      <link>https://yuanhe.wiki/posts/technical/oss-post-training/</link>
-      <guid>https://yuanhe.wiki/posts/technical/oss-post-training/</guid>
-      <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[A lightning talk given at Open Infra Night for Agent Builders, part of Open Source AI Week in San Francisco. It asks how far a small team can take a base model with open-source resources alone. Our answer is Rufus-Air, a post-training effort at Amazon Rufus led by Tuo Zhao: an open recipe on GLM-4.5-Air-Base with eight serial stages, from hard rewards to soft ones, built on slime, Megatron-LM, SGLang and Strands Agents. The talk then zooms into the harness stack behind its agentic stages, the small details that silently break agentic RL, and finally introduces tokin, an open-source gateway that makes any agent harness token-native…]]></description>
     </item>
     <item>
       <title>兀自</title>
@@ -36,13 +29,6 @@
       <description><![CDATA[This slide deck discusses the principles behind how we built agent environments for agentic RL with strands-env and strands-sglang. An agent environment is essentially a rollout system — and getting it right requires infra-level understanding before approaching the algorithms…]]></description>
     </item>
     <item>
-      <title>Building BPE from Scratch</title>
-      <link>https://yuanhe.wiki/posts/technical/bpe/</link>
-      <guid>https://yuanhe.wiki/posts/technical/bpe/</guid>
-      <pubDate>Wed, 20 May 2026 00:00:00 GMT</pubDate>
-      <description><![CDATA[Modern language models don't read text — they read sequences of integer IDs. The tokenizer is the bridge: it splits a string into chunks and maps each chunk to a vocabulary index. The design question is what those chunks should be. Word-level tokenization needs a huge vocabulary and still hits out-of-vocabulary failures on misspellings, neologisms, and non-English text. Character-level avoids OOVs but inflates sequence lengths and forces the model to relearn morphology every batch. Byte-Pair Encoding (BPE) sits in the middle: start from the smallest possible alphabet, then learn from a training corpus which adjacent pairs deserve to become single tokens. Common patterns like the or ing collapse into single IDs; rare strings stay decomposed. The vocabulary size is a knob you turn, and the algorithm fills it with whatever the data says is worth a token…]]></description>
-    </item>
-    <item>
       <title>Strands-SGLang: Bridging Agent Scaffolding and RL Training</title>
       <link>https://yuanhe.wiki/posts/technical/strands-sglang/</link>
       <guid>https://yuanhe.wiki/posts/technical/strands-sglang/</guid>
@@ -57,18 +43,11 @@
       <description><![CDATA[二〇二五年十二月二十五日，圣诞节。我在 101 公路上开着车，雨水难得大到妨碍驾驶的视线。 但对我来说，这一切又是那么理所当然——这不过是英国的日常罢了：在风雨雪雾混杂交织的夜晚，胆战心惊地驶过杳无人烟的山路。除却极端的自然灾害，还能再恶劣否？ 二〇二四年八月底，我拿到全职工作的 offer，为"彻底"离开英国挂上了倒计时。学生身份结束后，我从牛津搬到了更乡下的比斯特，住进一个几乎只属于成家之人的社区。门外是偌大的公园，早、中、晚都鲜有人影。 如今回看，那似乎是我性格开始向外偏移之前，最后一次沉浸的隔断。 按理说，疫情期间我已体验过极致的独处，没想到在疫情结束一年多之后，我仍然选择继续收缩自己。比斯特的生活并无太多变化：偶尔去牛津，偶尔去伦敦，更多时候是在公园里走走，在小区里买菜，在家中办公。日子稀松平常，而离别的信号，却在满是不确定性的美签办理中缓慢推进。…]]></description>
     </item>
     <item>
-      <title>How Adam Steers Gradient Descent</title>
-      <link>https://yuanhe.wiki/posts/technical/adam-optimizer/</link>
-      <guid>https://yuanhe.wiki/posts/technical/adam-optimizer/</guid>
-      <pubDate>Fri, 01 Aug 2025 00:00:00 GMT</pubDate>
-      <description><![CDATA[Let's start from the most basic update rule. Suppose we want to minimize an objective. Vanilla gradient descent updates parameters by moving against the gradient: where is the learning rate. This rule is fully reactive: the step at time depends only on the current gradient. That can work, but it has a well-known failure mode in ill-conditioned landscapes (think "long narrow valleys")…]]></description>
-    </item>
-    <item>
       <title>Approximating the Softmax Function</title>
       <link>https://yuanhe.wiki/posts/technical/approx-softmax/</link>
       <guid>https://yuanhe.wiki/posts/technical/approx-softmax/</guid>
       <pubDate>Sun, 17 Jan 2021 00:00:00 GMT</pubDate>
-      <description><![CDATA[The softmax function is widely used in the output layer of neural-network models for classification. In the binary case, it reduces to the familiar sigmoid mapping. Given a score (logit) vector, the softmax probabilities are In particular, where is the sigmoid function. More generally, softmax can be viewed as normalizing positive weights obtained from log-scale inputs. If we write with, then…]]></description>
+      <description><![CDATA[A math-oriented walkthrough of softmax approximations for large vocabularies—hierarchical and differentiated softmax, self-normalized importance sampling, an asymptotic gradient proof of NCE, negative sampling, and self-normalization.]]></description>
     </item>
     <item>
       <title>登爱城山座</title>

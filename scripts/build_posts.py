@@ -300,6 +300,15 @@ def render_post(md_path: Path, template: str, css_versions: dict, js_versions: d
             page,
             flags=re.DOTALL,
         )
+    # Unlisted posts still render so direct links keep working, but stay out of
+    # the homepage list, sitemap, RSS feed, and search indexes.
+    unlisted = str(fm.get("unlisted", "")).strip().lower() in ("true", "1", "yes")
+    if unlisted:
+        page = page.replace(
+            '<meta name="description"',
+            '<meta name="robots" content="noindex">\n  <meta name="description"',
+            1,
+        )
     page = stamp_js_versions(page, js_versions)
 
     (md_path.parent / "index.html").write_text(page, encoding="utf-8")
@@ -312,6 +321,7 @@ def render_post(md_path: Path, template: str, css_versions: dict, js_versions: d
         "date_display": date_display,
         "meta_extra": meta_extra,
         "summary": summary,
+        "unlisted": unlisted,
     }
 
 
@@ -462,9 +472,12 @@ def main():
     }
 
     posts_by_cat = {c: [] for c in CATEGORIES}
+    unlisted_count = 0
     for md_path in sorted(POSTS_DIR.glob("*/*/index.md")):
         info = render_post(md_path, template, css_versions, js_versions)
-        if info["category"] in posts_by_cat:
+        if info["unlisted"]:
+            unlisted_count += 1
+        elif info["category"] in posts_by_cat:
             posts_by_cat[info["category"]].append(info)
 
     for posts in posts_by_cat.values():
@@ -490,7 +503,8 @@ def main():
     write_feed(posts_by_cat)
 
     counts = " · ".join(f"{len(v)} {k}" for k, v in posts_by_cat.items())
-    print(f"Built {sum(len(v) for v in posts_by_cat.values())} posts ({counts}).")
+    extra = f", {unlisted_count} unlisted" if unlisted_count else ""
+    print(f"Built {sum(len(v) for v in posts_by_cat.values())} posts ({counts}{extra}).")
 
 
 if __name__ == "__main__":

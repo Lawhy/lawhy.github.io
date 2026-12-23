@@ -4,6 +4,7 @@ date: 2026-05-20
 slug: bpe
 summary: ""
 authors: '<a href="https://www.yuanhe.wiki/">Yuan He</a>'
+unlisted: true
 ---
 
 Modern language models don't read text — they read sequences of integer IDs. The tokenizer is the bridge: it splits a string into chunks and maps each chunk to a vocabulary index. The design question is what those chunks should be.

@@ -5,6 +5,7 @@ slug: oss-post-training
 summary: ""
 authors: '<a href="https://www.yuanhe.wiki/">Yuan He</a>'
 comments: true
+unlisted: true
 ---
 
 <aside class="post-aside">

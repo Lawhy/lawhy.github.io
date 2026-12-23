@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://yuanhe.wiki/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -11,28 +11,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yuanhe.wiki/posts/technical/oss-post-training/</loc>
-    <lastmod>2026-10-22</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://yuanhe.wiki/posts/technical/strands-env/</loc>
     <lastmod>2026-06-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://yuanhe.wiki/posts/technical/bpe/</loc>
-    <lastmod>2026-05-20</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://yuanhe.wiki/posts/technical/strands-sglang/</loc>
     <lastmod>2026-01-14</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://yuanhe.wiki/posts/technical/adam-optimizer/</loc>
-    <lastmod>2025-08-01</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

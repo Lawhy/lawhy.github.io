@@ -70,6 +70,7 @@ Front matter fields:
 - `cover` — relative path under the post (e.g. `images/cover.webp`). Renders as a wider-than-body 16:9 hero. Also becomes the `og:image` for that post. **Use WebP for photographic covers** — the literature post covers were one-time-converted from PNG/JPEG to WebP at q=82 with ~92% size reduction.
 - `cover_position` — CSS `object-position` override (e.g. `center 75%` to push a bottom-of-frame subject into view, as in `lao-mao`).
 - `comments` — `true` to render a giscus discussion block below the post. Default off.
+- `unlisted` — `true` to omit the post from the homepage list, `sitemap.xml`, and `feed.xml` (and add `noindex`) while keeping its page rendered at the direct URL.
 
 Posts can use raw HTML inline. Custom primitives styled in `assets/css/site.css`:
 

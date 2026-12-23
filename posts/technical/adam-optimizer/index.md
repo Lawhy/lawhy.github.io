@@ -4,6 +4,7 @@ date: 2025-08-01
 slug: adam-optimizer
 summary: ""
 authors: '<a href="https://www.yuanhe.wiki/">Yuan He</a>'
+unlisted: true
 ---
 
 | Method | State | Update Rule | Comment |
