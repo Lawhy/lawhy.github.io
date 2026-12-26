@@ -615,7 +615,7 @@ This post focused primarily on the **theoretical** side of the softmax family, w
 
 ### Acknowledgements
 
-This post follows the same high-level ordering of variants as Ruder's post [<a href="#ref-1">1</a>], but takes a more **math-oriented** approach and correspondingly includes less discussion of practical considerations. The core results are based on the original papers [<a href="#ref-2">2</a>]–[<a href="#ref-7">7</a>], while the derivations and proofs presented here were written by me (in 2021), and later polished by ChatGPT-5.2 (in 2026). Special thanks to [Yixuan He](https://sherylhyx.github.io/) for proofreading and helpful feedback.
+This post follows the same high-level ordering of variants as Ruder's post [<a href="#ref-1">1</a>], but takes a more **math-oriented** approach and correspondingly includes less discussion of practical considerations. The core results are based on the original papers [<a href="#ref-2">2</a>]–[<a href="#ref-7">7</a>], while the derivations and proofs presented here were written by me in 2021. Special thanks to [Yixuan He](https://sherylhyx.github.io/) for proofreading and helpful feedback.
 
 ---
 

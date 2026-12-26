@@ -206,4 +206,64 @@
       });
     });
   }
+
+  // ------------------------------------------------------------------
+  // 4. Quiet heading anchor links (# on hover, click copies section URL)
+  // ------------------------------------------------------------------
+  const copyText = (text) => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => {});
+    }
+    return Promise.resolve();
+  };
+
+  if (postBody && !postBody.classList.contains('post-body--literature')) {
+    postBody.querySelectorAll('h2[id], h3[id]').forEach((heading) => {
+      const a = document.createElement('a');
+      a.className = 'heading-anchor';
+      a.href = `#${heading.id}`;
+      a.setAttribute('aria-label', `Link to ${heading.textContent.trim()}`);
+      a.textContent = '#';
+      let timer = null;
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const url = `${window.location.origin}${window.location.pathname}#${heading.id}`;
+        history.replaceState(null, '', `#${heading.id}`);
+        copyText(url);
+        a.textContent = '✓';
+        a.classList.add('is-copied');
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          a.textContent = '#';
+          a.classList.remove('is-copied');
+        }, 1200);
+      });
+      heading.appendChild(a);
+    });
+
+    // ------------------------------------------------------------------
+    // 5. Quiet copy button on code blocks (reveals on hover/focus)
+    // ------------------------------------------------------------------
+    postBody.querySelectorAll('.highlight').forEach((block) => {
+      const codeEl = block.querySelector('pre');
+      if (!codeEl) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'code-copy';
+      btn.textContent = 'Copy';
+      btn.setAttribute('aria-label', 'Copy code');
+      let timer = null;
+      btn.addEventListener('click', () => {
+        copyText(codeEl.textContent);
+        btn.textContent = 'Copied';
+        btn.classList.add('is-copied');
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          btn.textContent = 'Copy';
+          btn.classList.remove('is-copied');
+        }, 1400);
+      });
+      block.appendChild(btn);
+    });
+  }
 })();
