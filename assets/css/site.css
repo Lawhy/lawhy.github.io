@@ -272,6 +272,7 @@ body {
   font-size: 16.5px;
   line-height: 1.7;
   text-wrap: pretty;
+  hanging-punctuation: first allow-end last;
 }
 .section > p:last-child {
   margin-bottom: 0;
@@ -872,11 +873,12 @@ body {
   font-size: 1rem;
   line-height: 1.72;
   color: var(--ink);
+  hanging-punctuation: first allow-end last;
 }
 
 .post-body h2 {
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 550;
   font-size: 1.3rem;
   line-height: 1.25;
   letter-spacing: -0.012em;
@@ -887,7 +889,7 @@ body {
 
 .post-body h3 {
   font-family: var(--display);
-  font-weight: 600;
+  font-weight: 550;
   font-size: 1.08rem;
   line-height: 1.3;
   letter-spacing: -0.008em;
@@ -1011,8 +1013,10 @@ body {
    feel used in the homepage 文学 panel. */
 .post-body--literature {
   font-family: var(--xingkai);
+  font-size: 17px;
   font-weight: 400;
   line-height: 1.85;
+  letter-spacing: 0.015em;
 }
 
 .post-body--literature > p {
@@ -1082,6 +1086,7 @@ body {
   font-family: var(--sans);
   font-size: 0.88rem;
   line-height: 1.5;
+  font-variant-numeric: tabular-nums;
   border-collapse: collapse;
 }
 
