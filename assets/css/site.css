@@ -91,13 +91,13 @@ body {
 .page__hero {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 5.25rem 1.6rem 2.75rem;
+  padding: 5.25rem 1.6rem 2.5rem;
 }
 
 .hero__name {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 2rem;
+  font-size: 2.15rem;
   line-height: 1.15;
   letter-spacing: -0.024em;
   margin: 0 0 0.45rem;
@@ -174,6 +174,7 @@ body {
   padding-left: 1.2rem; /* room for active dot */
   font-family: var(--sans);
   font-size: 13px;
+  font-weight: 430;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -245,7 +246,7 @@ body {
 }
 
 .section {
-  margin-bottom: 4.5rem;
+  margin-bottom: 3.75rem;
   scroll-margin-top: 2rem;
 }
 
@@ -260,7 +261,7 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.35rem;
 }
 
 /* About prose paragraphs — only "reading prose" on the page, slightly larger.
@@ -472,7 +473,7 @@ body {
    =================================================================== */
 
 .post-list-scroll {
-  max-height: 22rem;
+  max-height: 23.5rem;
   overflow-y: auto;
   padding-right: 0.75rem;
   margin-right: -0.75rem;
@@ -536,7 +537,7 @@ body {
 }
 
 .post-list li {
-  margin: 0 0 1.65rem;
+  margin: 0 0 1.5rem;
   padding: 0;
 }
 
@@ -548,18 +549,18 @@ body {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
   text-decoration: none;
   color: var(--ink);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.22rem;
 }
 
 .post-list__title {
   font-family: var(--serif);
-  font-variation-settings: "opsz" 16;
   font-size: 1rem;
   font-weight: 500;
-  line-height: 1.35;
+  line-height: 1.38;
+  text-wrap: balance;
   transition: color 0.2s ease;
 }
 
@@ -569,18 +570,19 @@ body {
 
 .post-list__date {
   font-family: var(--sans);
-  font-size: 12.5px;
-  color: var(--muted);
+  font-size: 13px;
+  font-weight: 430;
+  color: var(--muted-2);
   white-space: nowrap;
   flex-shrink: 0;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   font-variant-numeric: tabular-nums;
 }
 
 .post-list__excerpt {
   font-size: 14px;
   color: var(--muted);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
   text-wrap: pretty;
   display: -webkit-box;
@@ -615,10 +617,10 @@ body {
 
 .experience__item {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 1.5rem;
   align-items: baseline;
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.78rem;
 }
 
 .experience__item:last-child {
@@ -627,13 +629,14 @@ body {
 
 .experience__item dt {
   flex: 1;
+  min-width: 0;
   font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1.4;
+  font-size: 15.5px;
+  line-height: 1.5;
 }
 
 .experience__role {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
 }
 
@@ -642,26 +645,40 @@ body {
 }
 
 .experience__item dd {
+  order: -1;
+  flex: 0 0 10rem;
   margin: 0;
   font-family: var(--sans);
   font-size: 13px;
+  font-weight: 430;
   color: var(--muted);
   white-space: nowrap;
-  flex-shrink: 0;
   font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .experience__item {
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-bottom: 1.1rem;
+  }
+  .experience__item dd {
+    flex: 0 0 auto;
+    font-size: 12px;
+  }
 }
 
 .experience__cert,
 .tag-link {
   font-family: var(--sans);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   color: var(--muted-2);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   padding-bottom: 1px;
-  margin-left: 0.25em;
+  margin-left: 0.35em;
   transition:
     color 0.2s ease,
     border-color 0.2s ease;
@@ -679,7 +696,7 @@ body {
    =================================================================== */
 
 .oss-group {
-  margin: 0 0 2.25rem;
+  margin: 0 0 1.85rem;
 }
 
 .oss-group:last-child {
@@ -690,10 +707,10 @@ body {
   font-family: var(--sans);
   font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted-2);
-  margin: 0 0 1rem;
+  margin: 0 0 0.75rem;
 }
 
 .oss-list {
@@ -704,7 +721,7 @@ body {
   display: flex;
   gap: 1.5rem;
   align-items: baseline;
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.78rem;
 }
 
 .oss-item:last-child {
@@ -715,9 +732,10 @@ body {
   flex: 0 0 10rem;
   margin: 0;
   font-family: var(--sans);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.5;
+  color: var(--ink);
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -756,10 +774,22 @@ body {
 .oss-item dd {
   margin: 0;
   flex: 1;
+  min-width: 0;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+/* Quiet links inside Reviewer lists: keep clickable without a wall of underlines */
+#service .oss-group:last-child .oss-item dd a {
+  color: var(--muted);
+  text-decoration-color: transparent;
+}
+
+#service .oss-group:last-child .oss-item dd a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
 }
 
 /* Stacked layout on narrow screens */
@@ -2033,7 +2063,7 @@ body {
     padding: 3.5rem 1.25rem 2rem;
   }
   .hero__name {
-    font-size: 1.7rem;
+    font-size: 1.75rem;
   }
   .section {
     margin-bottom: 3rem;
